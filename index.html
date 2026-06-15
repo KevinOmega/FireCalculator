@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--
+      CSP permisiva para Electron (file:// + https fonts).
+      No usar default-src restrictivo porque bloquea assets locales en Windows.
+    -->
+    <meta http-equiv="Content-Security-Policy"
+      content="
+        default-src 'self' 'unsafe-inline' data: blob:;
+        script-src  'self' 'unsafe-inline' 'unsafe-eval';
+        style-src   'self' 'unsafe-inline' https://fonts.googleapis.com;
+        font-src    'self' https://fonts.gstatic.com data:;
+        img-src     'self' data: blob:;
+        connect-src 'self';
+      ">
+    <!-- Fuentes tácticas (fallan silenciosamente sin internet — no bloquean la app) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <title>FIRE EFFECTS PLANNER</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

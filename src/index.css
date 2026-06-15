@@ -1,0 +1,155 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: #0A0E1A;
+    color: #E8EAF0;
+    font-family: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    user-select: none;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0A0E1A;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2D3748;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #4A5568;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-accent-amber text-bg-primary font-rajdhani font-semibold px-4 py-2 text-sm tracking-wider uppercase transition-all duration-150;
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+  }
+  .btn-primary:hover {
+    @apply opacity-90 brightness-110;
+  }
+
+  .btn-danger {
+    @apply bg-accent-red text-white font-rajdhani font-semibold px-3 py-1.5 text-xs tracking-wider uppercase transition-all duration-150;
+    clip-path: polygon(4px 0%, 100% 0%, calc(100% - 4px) 100%, 0% 100%);
+  }
+  .btn-danger:hover {
+    @apply opacity-90;
+  }
+
+  .btn-ghost {
+    @apply border border-border-color text-text-muted font-rajdhani font-semibold px-3 py-1.5 text-xs tracking-wider uppercase transition-all duration-150;
+  }
+  .btn-ghost:hover {
+    @apply border-accent-amber text-accent-amber;
+  }
+
+  .panel {
+    @apply bg-bg-surface border border-border-color;
+  }
+
+  .section-label {
+    @apply font-rajdhani text-accent-amber text-xs font-semibold tracking-widest uppercase mb-2;
+  }
+
+  .input-field {
+    @apply bg-bg-primary border border-border-color text-text-primary font-mono text-xs px-3 py-2 w-full outline-none transition-colors duration-150;
+  }
+  .input-field:focus {
+    @apply border-accent-amber;
+  }
+
+  .metric-card {
+    @apply bg-bg-primary border border-border-color p-3 flex flex-col gap-1;
+  }
+
+  .table-cell {
+    @apply px-3 py-2 font-mono text-xs text-text-primary border-b border-border-color whitespace-nowrap;
+  }
+
+  .table-header {
+    @apply px-3 py-2 font-rajdhani text-xs font-semibold text-accent-amber uppercase tracking-wider border-b border-border-color whitespace-nowrap;
+  }
+}
+
+@layer utilities {
+  .text-accent-amber { color: #D4A017; }
+  .text-accent-red { color: #C0392B; }
+  .text-accent-green { color: #1E8449; }
+  .bg-accent-amber { background-color: #D4A017; }
+  .bg-accent-red { background-color: #C0392B; }
+  .bg-accent-green { background-color: #1E8449; }
+  .border-accent-amber { border-color: #D4A017; }
+  .border-border-color { border-color: #2D3748; }
+  .bg-bg-primary { background-color: #0A0E1A; }
+  .bg-bg-secondary { background-color: #111827; }
+  .bg-bg-surface { background-color: #1C2333; }
+  .text-text-primary { color: #E8EAF0; }
+  .text-text-muted { color: #6B7280; }
+  .font-rajdhani { font-family: 'Rajdhani', sans-serif; }
+  .font-mono { font-family: 'JetBrains Mono', 'IBM Plex Mono', monospace; }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+.scanline-effect::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(transparent, rgba(212, 160, 23, 0.08), transparent);
+  animation: scanline 4s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes countup {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.count-animate {
+  animation: countup 0.4s ease-out forwards;
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(45, 55, 72, 0.3) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(45, 55, 72, 0.3) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.corner-tl::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 12px; height: 12px;
+  border-top: 2px solid #D4A017;
+  border-left: 2px solid #D4A017;
+}
+
+.corner-br::after {
+  content: '';
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 12px; height: 12px;
+  border-bottom: 2px solid #D4A017;
+  border-right: 2px solid #D4A017;
+}
